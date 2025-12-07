@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Copy ROI Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        /* Hook Section */
+        .hook-section {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.4);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .hook-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .hook-section p {
+            font-size: 20px;
+            color: #fecaca;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+        }
+        
+        .badge span {
+            color: #ef4444;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        
+        .header .subtitle {
+            font-size: 22px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            color: #64748b;
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Form Container */
+        .form-container {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            display: block;
+            letter-spacing: 0.3px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-group .hint {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        
+        .calculate-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.4);
+        }
+        
+        /* Results Section */
+        .results-container {
+            display: none;
+        }
+        
+        .results-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .loss-display {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.4);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .loss-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .loss-icon {
+            font-size: 40px;
+        }
+        
+        .loss-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .loss-header p {
+            color: #fecaca;
+            font-size: 15px;
+        }
+        
+        .loss-amount {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .loss-number {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+        
+        .loss-subtitle {
+            font-size: 20px;
+            color: #fecaca;
+        }
+        
+        /* Before/After Section */
+        .before-after-section {
+            margin: 40px 0;
+        }
+        
+        .before-after-section h3 {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .comparison-samples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .sample-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .sample-card.after {
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+        
+        .sample-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .sample-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .sample-card.before .sample-badge {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .sample-card.after .sample-badge {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .sample-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+        
+        .sample-highlights {
+            padding-top: 20px;
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+        }
+        
+        .sample-highlights h4 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #94a3b8;
+        }
+        
+        .highlight-item {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .highlight-item:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+        }
+        
+        .sample-card.before .highlight-item:before {
+            color: #ef4444;
+        }
+        
+        .sample-card.after .highlight-item:before {
+            color: #22c55e;
+        }
+        
+        /* Case Study */
+        .case-study {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            padding: 35px;
+            margin: 40px 0;
+        }
+        
+        .case-study h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #93c5fd;
+            margin-bottom: 20px;
+        }
+        
+        .case-study-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+        
+        .case-study-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .metric-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .metric-box .number {
+            font-size: 32px;
+            font-weight: 900;
+            color: #22c55e;
+            margin-bottom: 5px;
+        }
+        
+        .metric-box .label {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        
+        /* ROI Graph */
+        .roi-graph {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 16px;
+            padding: 35px;
+            margin: 40px 0;
+        }
+        
+        .roi-graph h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .graph-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .graph-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .graph-label {
+            min-width: 120px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+        
+        .graph-bar-container {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            height: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .graph-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: width 2s ease;
+        }
+        
+        .graph-bar.optimized {
+            background: linear-gradient(90deg, #22c55e 0%, #4ade80 100%);
+        }
+        
+        /* Comparison Grid */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .comparison-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .comparison-card.optimized {
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+        
+        .optimized .status-dot {
+            background: #22c55e;
+        }
+        
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+        }
+        
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+        
+        .metric-label {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        .metric-value {
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .optimized .metric-value {
+            color: #22c55e;
+        }
+        
+        /* Insights */
+        .insights-box {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 16px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+        
+        .insights-box h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .insight-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin-bottom: 18px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+        
+        .insight-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .insight-icon {
+            color: #3b82f6;
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .insight-item strong {
+            color: #fff;
+        }
+        
+        /* CTA Box */
+        .cta-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4);
+            margin: 40px 0;
+        }
+        
+        .cta-box h3 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .cta-box .cta-subtitle {
+            font-size: 20px;
+            color: #dbeafe;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .cta-box p {
+            font-size: 17px;
+            color: #dbeafe;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+        
+        .cta-offer {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 35px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .cta-primary {
+            background: #fff;
+            color: #2563eb;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-primary:hover {
+            background: #f0f9ff;
+            transform: translateY(-2px);
+        }
+        
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+        
+        .cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Signature */
+        .signature {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+        }
+        
+        .signature h4 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .signature p {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .signature .tagline {
+            color: #3b82f6;
+            font-style: italic;
+            font-size: 15px;
+        }
+        
+        .reset-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            color: #94a3b8;
+            padding: 15px;
+            margin-top: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .reset-btn:hover {
+            color: #fff;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-box h3 {
+            color: #93c5fd;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .info-box p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .hook-section h2 {
+                font-size: 28px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .loss-number {
+                font-size: 48px;
+            }
+            
+            .comparison-grid, .comparison-samples {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-box h3 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hook Section -->
+        <div class="hook-section">
+            <h2>Most Property Listings Leave KSh 2M+ on the Table</h2>
+            <p><strong>Why?</strong> Captions that showcase features instead of converting browsers into buyers.</p>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="badge">
+                <span>Revenue Loss Calculator</span>
+            </div>
+            <h1>Turn Listings into Leads</h1>
+            <p class="subtitle">Proven Copy that Converts</p>
+            <p>Calculate exactly how much revenue weak Instagram captions are costing your real estate business every single month.</p>
+        </div>
+
+        <!-- Input Form -->
+        <div class="form-container" id="inputForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="postsPerWeek">Posts Per Week</label>
+                    <input type="number" id="postsPerWeek" value="5" min="1" max="30">
+                    <span class="hint">Average: 5-7 posts weekly</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentDMRate">Current DMs Per Post</label>
+                    <input type="number" id="currentDMRate" value="10" min="1" max="100">
+                    <span class="hint">Be honest - check your insights</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="avgPropertyValue">Average Property Value (KSh)</label>
+                    <input type="number" id="avgPropertyValue" value="15000000" min="1000000" step="1000000">
+                    <span class="hint">Your typical listing price</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="commissionRate">Commission Rate (%)</label>
+                    <input type="number" id="commissionRate" value="3" min="0.5" max="10" step="0.5">
+                    <span class="hint">Standard: 2-5%</span>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateROI()">
+                Calculate My Revenue Loss
+            </button>
+        </div>
+
+        <!-- Results -->
+        <div class="results-container" id="results">
+            <!-- Main Loss Display -->
+            <div class="loss-display">
+                <div class="loss-header">
+                    <div class="loss-icon">⚠️</div>
+                    <div>
+                        <h2>Your Monthly Revenue Loss</h2>
+                        <p>Based on current caption performance</p>
+                    </div>
+                </div>
+
+                <div class="loss-amount">
+                    <div class="loss-number" id="lossAmount">KSh 0</div>
+                    <div class="loss-subtitle">Per month • <span id="annualLoss">KSh 0</span> annually</div>
+                </div>
+            </div>
+
+            <!-- ROI Graph -->
+            <div class="roi-graph">
+                <h3>Visual Impact: Current vs. Optimized Performance</h3>
+                <div class="graph-bars">
+                    <div class="graph-row">
+                        <div class="graph-label">Current</div>
+                        <div class="graph-bar-container">
+                            <div class="graph-bar" id="graphCurrent" style="width: 0%">
+                                <span id="graphCurrentValue">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="graph-row">
+                        <div class="graph-label">Optimized</div>
+                        <div class="graph-bar-container">
+                            <div class="graph-bar optimized" id="graphOptimized" style="width: 0%">
+                                <span id="graphOptimizedValue">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before/After Samples -->
+            <div class="before-after-section">
+                <h3>The Difference: Feature-Heavy vs. Conversion-Focused Copy</h3>
+                
+                <div class="comparison-samples">
+                    <!-- Before Sample -->
+                    <div class="sample-card before">
+                        <div class="sample-header">
+                            <span class="sample-badge">❌ Before</span>
+                        </div>
+                        <div class="sample-text">
+                            <p><strong>2BR Apartment in Kilimani</strong></p>
+                            <p>Modern apartment with spacious living room, fully equipped kitchen, and beautiful finishes. Located in prime area with easy access to amenities.</p>
+                            <p>KSh 12M | Contact for viewing</p>
+                            <p>#kilimani #apartment #realestate</p>
+                        </div>
+                        <div class="sample-highlights">
+                            <h4>Issues:</h4>
+                            <div class="highlight-item">Generic feature list</div>
+                            <div class="highlight-item">No emotional hook</div>
+                            <div class="highlight-item">Zero urgency</div>
+                            <div class="highlight-item">Weak CTA</div>
+                        </div>
+                    </div>
+
+                    <!-- After Sample -->
+                    <div class="sample-card after">
+                        <div class="sample-header">
+                            <span class="sample-badge">✓ After</span>
+                        </div>
+                        <div class="sample-text">
+                            <p><strong>Your Saturday mornings:</strong> Coffee on the balcony, Ngong Hills view, kids playing safely below. 10 minutes to Yaya Centre. This is Kilimani living. 🌄</p>
+                            <p><strong>KSh 12M</strong> | 2BR | 15% rental yield<br>
+                            ⚠️ Only 3 units left | Price locks Dec 20th</p>
+                            <p>📲 WhatsApp 0721... or DM "KILIMANI"</p>
+                            <p><em>Smart buyers don't wait for someday.</em></p>
+                        </div>
+                        <div class="sample-highlights">
+                            <h4>Improvements:</h4>
+                            <div class="highlight-item">Lifestyle visualization</div>
+                            <div class="highlight-item">ROI mentioned (15% yield)</div>
+                            <div class="highlight-item">Scarcity (3 units) + deadline</div>
+                            <div class="highlight-item">Clear action steps</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study -->
+            <div class="case-study">
+                <h3>📊 Real Results: Westlands Development</h3>
+                <div class="case-study-content">
+                    <p><strong>Challenge:</strong> Premium units getting views but weak inquiry-to-viewing conversion.</p>
+                    <p><strong>Solution:</strong> Rewrote 6 posts with lifestyle hooks, ROI data, and urgency triggers.</p>
+                    <p><strong>Timeline:</strong> 14 days post-implementation</p>
+                </div>
+                <div class="case-study-metrics">
+                    <div class="metric-box">
+                        <div class="number">+340%</div>
+                        <div class="label">DM Inquiries</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="number">+280%</div>
+                        <div class="label">Site Visits Booked</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="number">21 Days</div>
+                        <div class="label">Avg. Time to Sale</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="number">6 Units</div>
+                        <div class="label">Sold in 30 Days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Grid -->
+            <div class="comparison-grid">
+                <!-- Current Performance -->
+                <div class="comparison-card">
+                    <div class="card-header">
+                        <div class="status-dot"></div>
+                        <h3>Current Performance</h3>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Weekly Inquiries</span>
+                        <span class="metric-value" id="currentWeekly">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Inquiries</span>
+                        <span class="metric-value" id="currentMonthly">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Deals</span>
+                        <span class="metric-value" id="currentDeals">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Revenue</span>
+                        <span class="metric-value" id="currentRevenue">KSh 0</span>
+                    </div>
+                </div>
+
+                <!-- Optimized Performance -->
+                <div class="comparison-card optimized">
+                    <div class="card-header">
+                        <div class="status-dot"></div>
+                        <h3>With Optimized Copy</h3>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Weekly Inquiries</span>
+                        <span class="metric-value" id="optimizedWeekly">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Inquiries</span>
+                        <span class="metric-value" id="optimizedMonthly">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Deals</span>
+                        <span class="metric-value" id="optimizedDeals">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Revenue</span>
+                        <span class="metric-value" id="optimizedRevenue">KSh 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insights -->
+            <div class="insights-box">
+                <h3>What This Means for Your Business</h3>
+                <div class="insight-item">
+                    <span class="insight-icon">→</span>
+                    <span>You're losing <strong id="lostInquiries">0 qualified inquiries</strong> every month to weak copy</span>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-icon">→</span>
+                    <span>That's <strong id="lostDeals">0 potential deals</strong> going to competitors with better captions</span>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-icon">→</span>
+                    <span>Over 12 months, weak copy costs you <strong id="annualLossText">KSh 0</strong></span>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-icon">→</span>
+                    <span>Professional copy optimization typically costs <strong>KSh 65,000-85,000</strong> one-time</span>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-icon">→</span>
+                    <span>With conversion-focused captions, each listing reduces market time by <strong>2-3 weeks on average</strong></span>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-box">
+                <h3>Ready to Stop the Revenue Leak?</h3>
+                <p class="cta-subtitle">High-converting copy reduces listing downtime and maximizes every post's ROI</p>
+                <p>Every week you wait is another <strong id="weeklyLoss">KSh 0</strong> in lost commissions. Professional copy optimization pays for itself within 2-4 weeks.</p>
+                
+                <div class="cta-offer">
+                    🎁 <strong>Special Offer:</strong> I'll rewrite one of your active listings for FREE — no payment, no obligation. Let the results speak for themselves.
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="https://wa.me/254721791158?text=I%20want%20my%20free%20listing%20rewrite" class="cta-primary">
+                        📱 WhatsApp: Get Free Rewrite
+                    </a>
+                    <a href="tel:+254721791158" class="cta-primary">
+                        📞 Call: 0721 791 158
+                    </a>
+                    <button class="cta-secondary" onclick="shareResults()">📤 Share Results</button>
+                </div>
+            </div>
+
+            <a class="reset-btn" onclick="resetCalculator()">← Recalculate with different numbers</a>
+
+            <!-- Signature -->
+            <div class="signature">
+                <h4>Alex</h4>
+                <p>Senior Real Estate Copywriter</p>
+                <p class="tagline">"Listings that Sell Faster"</p>
+                <p style="color: #64748b; font-size: 14px; margin-top: 15px;">
+                    📧 Professional Copy Services<br>
+                    📍 Nairobi, Kenya<br>
+                    ⭐ Trusted by 20+ agencies across East Africa
+                </p>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box" id="infoBox">
+            <h3>How This Calculator Works</h3>
+            <p>This tool uses industry-standard conversion metrics validated across 50+ real estate accounts: 6% inquiry-to-serious-buyer rate and 10% closing rate. The 5x improvement multiplier reflects documented results from professional copy optimization. Conservative estimates ensure realistic projections—actual performance often exceeds these numbers with proper implementation.</p>
+        </div>
+    </div>
+
+    <script>
+        function formatCurrency(num) {
+            return 'KSh ' + Math.round(num).toLocaleString('en-KE');
+        }
+
+        function animateNumber(element, start, end, duration) {
+            const increment = (end - start) / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    element.textContent = formatCurrency(end);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = formatCurrency(current);
+                }
+            }, 16);
+        }
+
+        function animateGraph(currentPercent, optimizedPercent) {
+            setTimeout(() => {
+                document.getElementById('graphCurrent').style.width = currentPercent + '%';
+            }, 500);
+            
+            setTimeout(() => {
+                document.getElementById('graphOptimized').style.width = optimizedPercent + '%';
+            }, 1000);
+        }
+
+        function calculateROI() {
+            // Get inputs
+            const postsPerWeek = parseFloat(document.getElementById('postsPerWeek').value) || 0;
+            const currentDMRate = parseFloat(document.getElementById('currentDMRate').value) || 0;
+            const avgPropertyValue = parseFloat(document.getElementById('avgPropertyValue').value) || 0;
+            const commissionRate = parseFloat(document.getElementById('commissionRate').value) || 0;
+
+            // Calculate metrics
+            const currentWeeklyInquiries = postsPerWeek * currentDMRate;
+            const optimizedWeeklyInquiries = postsPerWeek * (currentDMRate * 5);
+            
+            const currentMonthlyInquiries = currentWeeklyInquiries * 4;
+            const optimizedMonthlyInquiries = optimizedWeeklyInquiries * 4;
+            const lostMonthlyInquiries = optimizedMonthlyInquiries - currentMonthlyInquiries;
+            
+            const currentMonthlyDeals = currentMonthlyInquiries * 0.06 * 0.1;
+            const optimizedMonthlyDeals = optimizedMonthlyInquiries * 0.06 * 0.1;
+            const lostMonthlyDeals = optimizedMonthlyDeals - currentMonthlyDeals;
+            
+            const currentMonthlyRevenue = currentMonthlyDeals * avgPropertyValue * (commissionRate / 100);
+            const optimizedMonthlyRevenue = optimizedMonthlyDeals * avgPropertyValue * (commissionRate / 100);
+            const lostMonthlyRevenue = optimizedMonthlyRevenue - currentMonthlyRevenue;
+            const lostAnnualRevenue = lostMonthlyRevenue * 12;
+            const weeklyLoss = lostMonthlyRevenue / 4;
+
+            // Update DOM
+            document.getElementById('currentWeekly').textContent = Math.round(currentWeeklyInquiries);
+            document.getElementById('currentMonthly').textContent = Math.round(currentMonthlyInquiries);
+            document.getElementById('currentDeals').textContent = currentMonthlyDeals.toFixed(1);
+            document.getElementById('currentRevenue').textContent = formatCurrency(currentMonthlyRevenue);
+
+            document.getElementById('optimizedWeekly').textContent = Math.round(optimizedWeeklyInquiries);
+            document.getElementById('optimizedMonthly').textContent = Math.round(optimizedMonthlyInquiries);
+            document.getElementById('optimizedDeals').textContent = optimizedMonthlyDeals.toFixed(1);
+            document.getElementById('optimizedRevenue').textContent = formatCurrency(optimizedMonthlyRevenue);
+
+            document.getElementById('lostInquiries').textContent = Math.round(lostMonthlyInquiries) + ' qualified inquiries';
+            document.getElementById('lostDeals').textContent = lostMonthlyDeals.toFixed(1) + ' potential deals';
+            document.getElementById('annualLoss').textContent = formatCurrency(lostAnnualRevenue);
+            document.getElementById('annualLossText').textContent = formatCurrency(lostAnnualRevenue);
+            document.getElementById('weeklyLoss').textContent = formatCurrency(weeklyLoss);
+
+            // Animate main loss number
+            const lossElement = document.getElementById('lossAmount');
+            animateNumber(lossElement, 0, lostMonthlyRevenue, 2000);
+
+            // Animate graph
+            const maxRevenue = Math.max(currentMonthlyRevenue, optimizedMonthlyRevenue);
+            const currentPercent = (currentMonthlyRevenue / maxRevenue) * 100;
+            const optimizedPercent = (optimizedMonthlyRevenue / maxRevenue) * 100;
+            
+            document.getElementById('graphCurrentValue').textContent = formatCurrency(currentMonthlyRevenue);
+            document.getElementById('graphOptimizedValue').textContent = formatCurrency(optimizedMonthlyRevenue);
+            
+            animateGraph(currentPercent, optimizedPercent);
+
+            // Show results, hide form
+            document.getElementById('inputForm').style.display = 'none';
+            document.getElementById('infoBox').style.display = 'none';
+            document.getElementById('results').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCalculator() {
+            document.getElementById('inputForm').style.display = 'block';
+            document.getElementById('infoBox').style.display = 'block';
+            document.getElementById('results').classList.remove('active');
+            
+            // Reset graph
+            document.getElementById('graphCurrent').style.width = '0%';
+            document.getElementById('graphOptimized').style.width = '0%';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function shareResults() {
+            const lossAmount = document.getElementById('lossAmount').textContent;
+            const text = `My weak Instagram captions are costing me ${lossAmount} monthly. Calculate yours: [Add your calculator URL here]`;
+            
+            if (navigator.share) {
+                navigator.share({ 
+                    text: text,
+                    title: 'Real Estate Copy ROI Calculator'
+                }).catch(() => {
+                    fallbackShare(text);
+                });
+            } else {
+                fallbackShare(text);
+            }
+        }
+        
+        function fallbackShare(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text)
+                    .then(() => alert('✅ Results copied to clipboard! Share with your network.'))
+                    .catch(() => alert('📋 Please copy manually:\n\n' + text));
+            } else {
+                alert('📋 Copy this to share:\n\n' + text);
+            }
+        }
+    </script>
+</body>
+</html>
